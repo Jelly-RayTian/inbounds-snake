@@ -1,0 +1,30 @@
+name: "Inbounds Contribution Snake"
+description: "Generate light & dark GitHub contribution snake SVGs where the snake stays strictly inside the 53x7 grid."
+author: "Ray Tian"
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  github_user_name:
+    description: "GitHub username"
+    required: true
+  github_token:
+    description: "GitHub token for GraphQL API (falls back to public HTML if omitted)"
+    required: false
+    default: ""
+  out_dir:
+    description: "Output directory for generated SVGs"
+    required: false
+    default: "dist"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run strictly in-bounds snake generator
+      shell: bash
+      env:
+        GITHUB_USER: ${{ inputs.github_user_name }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        OUT_DIR: ${{ inputs.out_dir }}
+      run: python3 "${{ github.action_path }}/generate_snake.py"
